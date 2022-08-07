@@ -42,7 +42,7 @@ It's needed, because this input isn't retrievable from the previosly entered mod
 1. Input of the capacity of the instances of each service of the microservice-application.
 Type one of the following:
     - \<Positive integer\> to set as default for all services. (e.g. simply "1000")
-    - "manual" to manually enter a capacity for each service (the command line interface will ask for a number one by one)
+    - "manual" to manually enter a capacity for each service (the command line interface will ask for a positive integer for each service one by one)
     - \<Path to csv-file\> which contains the capacities of each service.
     E.g. a csv-file with capacities for the services A, B, C, D.
     ```
@@ -51,3 +51,10 @@ Type one of the following:
     C, 800
     D, 1100
     ```
+
+1. Resource-Demand-Estimation
+    - \<Positive integer\> to set as default demand for all operations. (e.g. simply "100")
+    - "manual" to manually enter a demand for each operation (analogue to manual input of capacities)
+    - "y" to use LibReDE to estimate a value for the demand for each operation. Look [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) on how to install LibReDE.
+
+
