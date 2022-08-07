@@ -62,7 +62,24 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     ]
     ```
-- For OPEN-xtrace: `[trace1, trace2, ...]` while *traceX* is a json-object containing a single trace (e.g. single trace: `{"rootOfTrace": {...}, ...}`.
+- For OPEN-xtrace:
+    ```
+    [
+        trace1,
+        trace2,
+        ...
+    ]
+    ```
+    while *traceX* is a json-object containing a single trace.
+    E.g. single trace:
+    ```
+    {
+        "rootOfTrace": {
+            ...
+        },
+        ...
+     }
+     ```
 
-Our extractor handles any number (greater than one) of input files while each file contains any number (greater than one) of traces.
+Our extractor handles any number (greater than zero) of input files while each file contains any number (greater than zero) of traces.
 Note that every file has to contain traces of the same type.
