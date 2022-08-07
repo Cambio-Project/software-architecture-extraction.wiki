@@ -1,4 +1,8 @@
-1. Run `source/model2arch.py` via a terminal or console.
+Requirements:
+- Python 3.9 or higher
+- Installation of the requirements described in the file `requirements.txt`, e.g. with `pip install -r requirements.txt`
+---
+1. Run `source/model2arch.py` via a terminal or console (e.g. `python model2arch.py`). There is no need for arguments given before execution.
 
 1. Optional input of **previously created extraction**. Type path to the respective file or skip this input with `Enter`.
     - Generic Model (pickle) (.dat)
