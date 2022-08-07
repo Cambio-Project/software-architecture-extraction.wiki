@@ -29,8 +29,9 @@ In the following, there is a description on how the .json-files have to look lik
     ```
     while *traceX* is a json-object containing a single trace.
     E.g. single trace:
-    ```{
-        "traceId":123,
+    ```
+    {
+        "traceId":1234567890,
         "spans":[
             ...
         ],
@@ -39,7 +40,28 @@ In the following, there is a description on how the .json-files have to look lik
         ]
     }
     ```
-- For Zipkin: `[trace1, trace2, ...]` while *traceX* is a json-array containing a single trace (e.g. single trace: `[{"traceId":234, ...}, {"traceId":345, ...}, ...]`.
+- For Zipkin:
+    ```
+    [
+        trace1,
+        trace2,
+        ...
+    ]
+    ```
+    while *traceX* is a json-array containing a single trace. E.g. single trace:
+    ```
+    [
+        {
+            "traceId":2345678901,
+            ...
+        },
+        {
+            "traceId":3456789012,
+            ...
+        },
+        ...
+    ]
+    ```
 - For OPEN-xtrace: `[trace1, trace2, ...]` while *traceX* is a json-object containing a single trace (e.g. single trace: `{"rootOfTrace": {...}, ...}`.
 
 Our extractor handles any number (greater than one) of input files while each file contains any number (greater than one) of traces.
