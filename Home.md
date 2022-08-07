@@ -1,4 +1,4 @@
-# Welcome to the software-architecture-extraction wiki!
+Welcome to the software-architecture-extraction wiki!
 
 Our project is a tool which is capable of extracting the architecture of a microservice-based system.
 Given traces as input, the extractor tool will create a file containing the architecture.
