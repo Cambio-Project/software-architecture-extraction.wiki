@@ -49,17 +49,27 @@ Type one of the following:
     - "manual" to manually enter a capacity for each service (the command line interface will ask for a positive integer for each service one by one)
     - \<Path to csv-file\> which contains the capacities of each service.
 
-    E.g. a csv-file with capacities for the services A, B, C, D. (line seperator: `\n`)
-    ```
-    A, 1000
-    B, 760
-    C, 800
-    D, 1100
-    ```
+        E.g. a csv-file with capacities for the services A, B, C, D.
+        ```
+        A, 1000
+        B, 760
+        C, 800
+        D, 1100
+        ```
 
 1. Resource-Demand-Estimation
     - \<Positive integer\> to set as default demand for all operations. (e.g. "100")
     - "manual" to manually enter a demand for each operation (analogue to manual input of capacities)
+    - \<Path to csv file containing all demands of each operations\>
+
+        E.g. Service A with operations a1, a2, B with b1 and c with c1, c2
+        ```
+        A, a1, 112
+        A, a2, 78
+        B, b1, 900
+        C, c1, 543
+        C, c2, 654
+        ```
     - "y" to use LibReDE to estimate a value for the demand for each operation.
 
     Using LibReDE requires the input of the following:
