@@ -8,7 +8,7 @@ Nevertheless, there is no need for static information like source-code.
 We directly support three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
 - [Zipkin](https://zipkin.io/)
-- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're compatible with our tool, too)
+- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're compatible with our tool, too)
 
 There are two ways entering the traces:
 - As .json-files
