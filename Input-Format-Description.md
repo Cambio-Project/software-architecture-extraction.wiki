@@ -2,6 +2,7 @@ Our extractor basically only uses traces as input.
 However, for some functionalities additional information about the microservice-system are needed.
 Usually, the additionally needed information aren't retrievable from traces.
 Nevertheless, there is no need for static information like source-code.
+(As an alternative, there is the possibility to enter a previously created extraction)
 
 We directly support three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
