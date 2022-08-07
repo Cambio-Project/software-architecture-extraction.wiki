@@ -13,8 +13,6 @@ Requirements:
     The traces can simply be entered by manually typing the path to the respective files one by one.
     After all files were entered finish the trace input with `Enter`.
     Instead, if the trace type is either Jaeger or Zipkin, the respective HTTP-API can be used to fetch the traces.
-    - Instructions to use Jaeger HTTP-API: `TODO`
-    - Instructions to use Zipkin HTTP-API: `TODO`
 
 1. Input of which type the **output architecture** should be. Input must be one of the following:
     - MiSim
