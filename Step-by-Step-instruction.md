@@ -34,17 +34,18 @@
 1. Input whether the **custom-delay** should be constant (mean) or with standard derivation. (Input only if output architecture is for MiSim)
 
 1. Input whether the **model** should be **analysed** and or **validated**. (Validation of architecture only possible when output architecture is for RESIRIO)
-
+---
 Now the basic input for the extractor tool is finished.
 In the following we describe the input for further functionalities.
-It's needed, because this input isn't retrievable from the previosly entered model or traces.
+It's needed, because this input isn't retrievable from the previously entered model or traces.
 
 1. Input of the capacity of the instances of each service of the microservice-application.
 Type one of the following:
-    - \<Positive integer\> to set as default for all services. (e.g. simply "1000")
+    - \<Positive integer\> to set as default for all services. (e.g. "1000")
     - "manual" to manually enter a capacity for each service (the command line interface will ask for a positive integer for each service one by one)
     - \<Path to csv-file\> which contains the capacities of each service.
-    E.g. a csv-file with capacities for the services A, B, C, D.
+
+    E.g. a csv-file with capacities for the services A, B, C, D. (line seperator: `\n`)
     ```
     A, 1000
     B, 760
@@ -53,8 +54,30 @@ Type one of the following:
     ```
 
 1. Resource-Demand-Estimation
-    - \<Positive integer\> to set as default demand for all operations. (e.g. simply "100")
+    - \<Positive integer\> to set as default demand for all operations. (e.g. "100")
     - "manual" to manually enter a demand for each operation (analogue to manual input of capacities)
-    - "y" to use LibReDE to estimate a value for the demand for each operation. Look [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) on how to install LibReDE.
+    - "y" to use LibReDE to estimate a value for the demand for each operation.
+
+    Using LibReDE requires the input of the following:
+
+    1. CPU-Utilizations over time
+        - \<Number in [0, 1]\> to set as fix cpu-utilization for all hosts. (e.g. "0.4")
+        - "manual" to set a fix cpu-utilization for each host independantly (analogue to manual input of capacities)
+        - "csv" to set the cpu-utilization progress for each host independantly. Using this method, our extractor asks for a path to a .csv-file for each host. The first column has to contain UNIX-timestamps (seconds) and the second column has to contain the utilization in percent at the respective time. 
+
+        E.g. a csv-file of a single host:
+        ```
+        16443323223, 0.4123
+        16443323334, 0.233
+        16443323576, 0.33
+        16443323690, 0.646
+        16443332712, 0.2323
+        ```
+    1. \<Path to a LibReDE installation\> (E.g. "C:\Users\Max\Downloads\librede") - How to install LibReDE described [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide).
+Now LibReDE will calculate the estimations.
+This may take some time.
+    1. After an overview of the results, you can decide which approaches' result you want to use. In case you want to use the results of several approaches, the results are aggregated by average.
+---
+Finally, an overview of your use of the tool is printed and you should find your output on the same level as the file `model2arch.py`.
 
 
