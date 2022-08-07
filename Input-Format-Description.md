@@ -2,7 +2,8 @@ Our extractor basically only uses traces as input.
 However, for some functionalities additional information about the microservice-system are needed.
 Usually, the additionally needed information aren't retrievable from traces.
 Nevertheless, there is no need for static information like source-code.
-(As an alternative, there is the possibility to enter a previously created extraction)
+
+(As an alternative to traces, there is the possibility to enter a previously created extraction)
 
 We directly support three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
@@ -16,7 +17,28 @@ There are two ways entering the traces:
 The actual json format varies from trace types.
 In the following, there is a description on how the .json-files have to look like to be compatible with our tool.
 
-- For Jaeger: `{"data":[trace1, trace2, ...]}` while *traceX* is a json-object containing a single trace (e.g. single trace: `{"traceId":123, "spans":[...], ...}`).
+- For Jaeger:
+    ```
+    {
+        "data":[
+            trace1,
+            trace2,
+            ...
+        ]
+    }
+    ```
+    while *traceX* is a json-object containing a single trace.
+    E.g. single trace:
+    ```{
+        "traceId":123,
+        "spans":[
+            ...
+        ],
+        "processes":[
+            ...
+        ]
+    }
+    ```
 - For Zipkin: `[trace1, trace2, ...]` while *traceX* is a json-array containing a single trace (e.g. single trace: `[{"traceId":234, ...}, {"traceId":345, ...}, ...]`.
 - For OPEN-xtrace: `[trace1, trace2, ...]` while *traceX* is a json-object containing a single trace (e.g. single trace: `{"rootOfTrace": {...}, ...}`.
 
