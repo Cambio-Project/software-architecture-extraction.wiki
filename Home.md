@@ -7,7 +7,7 @@ Both, MiSim and RESIRIO use the output of our extractor to measure further chara
 
 We divide the wiki in three categories:
 - [Input format description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description)
-- [Step by Step instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities)
-- [Overview of functionalities](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction)
+- [Step by Step instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction)
+- [Overview of functionalities](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities)
 
 These will clarify all the things you need to know to use our tool.
