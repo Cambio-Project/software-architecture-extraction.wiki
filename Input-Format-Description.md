@@ -11,8 +11,10 @@ We directly support three tracing formats:
 - [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're compatible with our tool, too)
 
 There are two ways entering the traces:
-- As .json-files
-- Via an HTTP-API (works only for Jaeger and Zipkin - for more details, see [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities))
+- As .json-files manually entered at runtime.
+- Via an HTTP-API. (works only for Jaeger and Zipkin)
+    - Instructions to use Jaeger HTTP-API: `TODO`
+    - Instructions to use Zipkin HTTP-API: `TODO`
 
 The actual json format varies from trace types.
 In the following, there is a description on how the .json-files have to look like to be compatible with our tool.
@@ -78,8 +80,9 @@ In the following, there is a description on how the .json-files have to look lik
             ...
         },
         ...
-     }
-     ```
+    }
+    ```
 
 Our extractor handles any number (greater than zero) of input files while each file contains any number (greater than zero) of traces.
-Note that every file has to contain traces of the same type.
+
+**Note that every file has to contain traces of the same type!**
