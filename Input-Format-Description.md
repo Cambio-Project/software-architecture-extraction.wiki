@@ -1,14 +1,14 @@
-Our extractor basically only uses traces as input.
+The tool basically only uses traces as input.
 However, for some functionalities additional information about the microservice-system are needed.
-Usually, the additionally needed information aren't retrievable from traces.
+Usually, this type of information isn't retrievable from traces.
 Nevertheless, there is no need for static information like source-code.
 
 (As an alternative to traces, there is the possibility to enter a previously created extraction)
 
-We directly support three tracing formats:
+This tool directly supports three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
 - [Zipkin](https://zipkin.io/)
-- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're compatible with our tool, too)
+- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're also compatible with this tool)
 
 There are two ways entering the traces:
 - As .json-files manually entered at runtime.
