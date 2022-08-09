@@ -1,4 +1,4 @@
-LibReDE is usually used in eclipse with a visual GUI-Editor.
+LibReDE is usually used in [eclipse](https://www.eclipse.org/) with a visual GUI-Editor.
 However, to automatically use it in a convinient way, we use the provided command line interface by LibReDE.
 To use that, the extractor needs a builded version of their [repository](https://bitbucket.org/librede/librede/src/master/).
 Our project will ask for the path of the builded repository at runtime.
