@@ -20,20 +20,20 @@ Requirements:
 
 1. Input whether **storing** the **Generic Model** in a format which can be read by this tool during a future execution. (yes or no)
 
-1. Additional **RESIRIO settings**. (Input only if output architecture is RESIRIO)
+1. [RESIRIO only] Additional **RESIRIO settings**.
     - RESIRIO export type (either .js or .json)
     - Output graph should be lightweight (yes or no)
     - Output architecture file should be print pretty (yes or no)
 
-1. Input of **Pattern** as Python-RegEx to ignore spans which names matches the given pattern. (Input only if there were traces as input before)
+1. [Previous trace input only (no model)] Input of **Pattern** as Python-RegEx to ignore spans which names matches the given pattern.
 
     Skipping this will result in the use of a default Pattern, depending on the used trace type.
     It's ^GET$ for Jaeger and ^get$ for Zipkin.
     We don't provide a default pattern for OPEN.xtrace.
 
-1. Optional input of **network-latency**. (Input only if output architecture is for MiSim)
+1. [MiSim only] Optional input of **network-latency**.
 
-1. Input whether the **custom-delay** should be constant (mean) or with standard derivation. (Input only if output architecture is for MiSim)
+1. [MiSim only] Input whether the **custom-delay** should be constant (mean) or with standard derivation.
 
 1. Input whether the **model** should be **analysed** and or **validated**. (Validation of architecture only possible when output architecture is for RESIRIO)
 ---
