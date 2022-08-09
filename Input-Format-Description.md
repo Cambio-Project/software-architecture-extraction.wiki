@@ -12,9 +12,9 @@ We directly support three tracing formats:
 
 There are two ways entering the traces:
 - As .json-files manually entered at runtime.
-- Via an HTTP-API. (works only for Jaeger and Zipkin)
-    - Instructions to use Jaeger HTTP-API: `TODO`
-    - Instructions to use Zipkin HTTP-API: `TODO`
+- Via the HTTP API of the Jaeger or the Zipkin client.
+    - The Jaeger client has to be accessible at http://localhost:16686/
+    - The Zipkin client has to be accessible at http://localhost:9411/
 
 The actual json format varies from trace types.
 In the following, there is a description on how the .json-files have to look like to be compatible with our tool.
