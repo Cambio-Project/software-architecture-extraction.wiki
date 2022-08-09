@@ -37,9 +37,9 @@ In the following, there is a description on how the .json-files have to look lik
         "spans":[
             ...
         ],
-        "processes":[
+        "processes":{
             ...
-        ]
+        }
     }
     ```
 - For Zipkin:
