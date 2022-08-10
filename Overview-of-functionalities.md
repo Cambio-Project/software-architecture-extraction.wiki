@@ -1,4 +1,20 @@
-## Resource-Demand-Estimation
+# Basic functionality
+
+## Services
+
+## Operations
+
+## Dependencies
+
+# Resilience Patterns
+
+## Circuit Breaker
+
+## Load Balancer
+
+## Retries
+
+# Resource-Demand-Estimation
 Our extractor provides the feature of estimating the resource demand of an operation of a microservice.
 To do that the extractor not only needs the response-times (which would be retrievable from the traces).
 Additionally, it needs knowledge about characteristics of the system where the microservice ran.
