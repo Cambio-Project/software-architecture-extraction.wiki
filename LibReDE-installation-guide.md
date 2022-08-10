@@ -3,7 +3,7 @@ However, to automatically use it in a convinient way, we use the provided comman
 To use that, the extractor needs a builded version of their [repository](https://bitbucket.org/librede/librede/src/master/).
 Our project will ask for the path of the builded repository at runtime.
 
-Details for installation [here](https://se.informatik.uni-wuerzburg.de/fileadmin/10030200/user_upload/librede/LibReDE_UserGuide_01.pdf).
+Details for installation [here](https://se.informatik.uni-wuerzburg.de/fileadmin/10030200/user_upload/librede/LibReDE_UserGuide_01.pdf). (Look at section 5 "Building and Running LibReDE from Console")
 
 Notes:
 - Clone their repository not too nested in your file structure, else the paths may become too long.
