@@ -82,11 +82,10 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     }
     ```
----
 Furthermore, the tool handles specific custom tags in traces. See [Overview of functionalities](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities) how the tool uses them.
 - `loadbalancer.strategy` to set the loadbalancer strategy of a service.
 - `pattern.circuitBreaker` to set a circuit breaker of a service.
-
+---
 Our extractor handles any number (greater than zero) of input files while each file contains any number (greater than zero) of traces.
 
 **Note that every file has to contain traces of the same type!**
