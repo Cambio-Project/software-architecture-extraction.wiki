@@ -2,7 +2,7 @@ Requirements:
 - Python 3.9 or higher
 - Installation of the requirements described in the file `requirements.txt`, e.g. with `pip install -r requirements.txt`
 ---
-1. Run `source/model2arch.py` via a terminal or console (e.g. `python model2arch.py`). There is no need for arguments given before execution.
+1. Run `source/model2arch.py` via a console (e.g. with `python model2arch.py`). There is no need for arguments given before execution.
 
 1. Optional input of **previously created extraction**. Type path to the respective file or skip this input with `Enter`.
     - Generic Model (pickle) (.dat)
@@ -18,7 +18,12 @@ Requirements:
     - MiSim
     - RESIRIO
 
-1. Input whether **storing** the **Generic Model** in a format which can be read by this tool during a future execution. (yes or no)
+1. Input whether **storing** the **Generic Model** in a format (pickle) which can be read by this tool during a future execution. (yes or no)
+
+    This can be useful, because it allows reusing the trace input of the execution in which the generic model got stored.
+    For example you entered your traces, generated a MiSim-Model out of that and stored the generic model, too.
+    Now you can run the tool again and enter the .dat file at the beginning and e.g. create a RESIRIO Model out of it.
+    Or you can run Resource-Demand-Estimation with different Parameters (e.g. other CPU-utulizations).
 
 1. [RESIRIO only] Additional **RESIRIO settings**.
     - RESIRIO export type (either .js or .json)
@@ -31,9 +36,15 @@ Requirements:
     It's ^GET$ for Jaeger and ^get$ for Zipkin.
     We don't provide a default pattern for OPEN.xtrace.
 
+    For example, this can be useful to ignore GET-Request-Operations.
+    Usually a GET-Request is a unique operation which leads to another, the real operation call.
+    If the GET-Request span in the respective trace isn't ignored, this tool will interpretate it as an dependency of the operation which made the GET-Request. The information about the actual operation which is called is lost in that case.
+    
 1. [MiSim only] Optional input of **network-latency**.
+[This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
 
 1. [MiSim only] Input whether the **custom-delay** should be constant (mean) or with standard derivation.
+[This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
 
 1. Input whether the **model** should be **analysed** and or **validated**. (Validation of architecture only possible when output architecture is for RESIRIO)
 ---
@@ -70,7 +81,7 @@ Type one of the following:
         ```
     - "y" to use LibReDE to estimate a value for the demand for each operation.
 
-    Using LibReDE requires the input of the following:
+        Using LibReDE requires the input of the following:
 
     1. CPU-Utilizations over time
         - \<Number in [0, 1]\> to set as fix cpu-utilization for all hosts. (e.g. "0.4")
