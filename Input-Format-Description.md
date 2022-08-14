@@ -8,7 +8,7 @@ Nevertheless, there is no need for static information like source-code.
 This tool directly supports three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
 - [Zipkin](https://zipkin.io/)
-- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g. [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e. they're also compatible with this tool)
+- [OPEN.xtrace](https://github.com/spec-rgdevops/OPEN.xtrace) (this is a general tracing format, e.g., [DynaTrace](https://www.dynatrace.com/) and [Kieker](https://kieker-monitoring.net/) can be converted to OPEN.xtrace, i.e., they're also compatible with this tool)
 
 There are two ways entering the traces:
 - As .json-files manually entered at runtime.
@@ -82,10 +82,22 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     }
     ```
-Furthermore, the tool handles specific custom tags in traces. See [Overview of functionalities](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities) how the tool uses them.
-- `loadbalancer.strategy` to set the loadbalancer strategy of a service.
-- `pattern.circuitBreaker` to set a circuit breaker of a service.
+Furthermore, the tool handles specific custom tags in traces. The custom tags are optional.
+- `loadbalancer.strategy` to set the loadbalancer strategy of a service. (Can be `random`, `round_robin`, `round_robin_fast`, `utilization`, or `even`)
+- `pattern.circuitBreaker` to set a circuit breaker of a service. (Can be `true` or `false`)
+    
+    If `pattern.circuitBreaker` is set to `true`, this tool will add a circuit breaker with default values, namely:
+    |circuit breaker property | implemented value|
+    |---------------------------|----|
+    |rolling_window | 10|
+    |request_volume_threshold | 20|
+    |error_threshold_percentage | 0.5|
+    |threshold | 0.5|
+    |timeout | 1|
+    |sleep_window | 5|
 ---
 Our extractor handles any number (greater than zero) of input files while each file contains any number (greater than zero) of traces.
 
-**Note that every file has to contain traces of the same type!**
+Important!
+- Every file has to contain traces of the same type.
+- This tool is only able to detect retry-patterns if the trace tracks errors in the first place.
