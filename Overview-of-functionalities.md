@@ -33,12 +33,14 @@ For further details what these patterns mean, see [here](https://github.com/Camb
 ### Circuit Breaker
 Circuit Breaker are implemented with custom tags.
 If a custom tag `pattern.circuitBreaker` exists (in the trace), its content is added to the architectural model.
+Look at the [Input-Format-Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description) for more details on custom tags.
 
 ### Load Balancer
 This tools provides the feature of automatically recognizing a round-robin pattern by analyzing the order of the occuring instances.
 Due to the load balancing mostly isn't perfect like the idea of round-robin, even if a round-robin pattern is implemented, the algorithm allows a small amount of errors in the pattern.
 
 If a custom tag of `loadbalancer.strategy` exists (in the trace), the value of it is used.
+Look at the [Input-Format-Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description) for more details on custom tags.
 
 ### Retries
 This tool can calculate the following:
