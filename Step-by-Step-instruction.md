@@ -8,7 +8,8 @@ Requirements:
     - Generic Model (pickle) (.dat)
     - MiSim-architecture (.json)
 
-    Note that a MiSim architecture description does not contain all information that are needed for some additional features Resource-Demand-Estimation.
+    Note that a MiSim architecture description does not contain all information that are needed for some additional features like Resource-Demand-        
+    Estimation.
     Taking a MiSim architecture as input is mainly thought for converting it into a RESIRIO architecture description.
 
 1. Input of **traces** (only if no previous extraction was entered in the step before) - for details on how the traces should look like see the [Input-Format-Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description).
