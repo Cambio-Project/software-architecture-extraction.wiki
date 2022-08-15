@@ -50,7 +50,7 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     ]
     ```
-    while *traceX* is a json-array containing a single trace. E.g. single trace:
+    where *traceX* is a json-array containing a single trace. E.g. single trace:
     ```
     [
         {
@@ -72,7 +72,7 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     ]
     ```
-    while *traceX* is a json-object containing a single trace.
+    where *traceX* is a json-object containing a single trace.
     E.g. single trace:
     ```
     {
