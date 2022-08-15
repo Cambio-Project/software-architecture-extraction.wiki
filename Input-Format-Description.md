@@ -82,12 +82,19 @@ In the following, there is a description on how the .json-files have to look lik
         ...
     }
     ```
-Furthermore, the tool handles specific custom tags in traces. The custom tags are optional.
-- `loadbalancer.strategy` to set the loadbalancer strategy of a service. (Can be `random`, `round_robin`, `round_robin_fast`, `utilization`, or `even`)
+---
+The tool is able to read specific custom tags in traces. The custom tags are optional.
+If you wish to set these tags, you have to manually specify them during the instrumentation of your system.
+The supported tags are:
+- `loadbalancer.strategy` to set the load balancer strategy of a service. (Can be `random`, `round_robin`, `round_robin_fast`, `utilization`, or `even`)
+    
+    The load balancing strategy of a service will be set to one of these five strategies according to the tag value.
+    A tag always takes precedence over the round-robin strategy detection heuristic.
+
 - `pattern.circuitBreaker` to set a circuit breaker of a service. (Can be `true` or `false`)
     
     If `pattern.circuitBreaker` is set to `true`, this tool will add a circuit breaker with default values, namely:
-    |circuit breaker property | implemented value|
+    |circuit breaker property | default value|
     |---------------------------|----|
     |rolling_window | 10|
     |request_volume_threshold | 20|
@@ -100,4 +107,5 @@ Our extractor handles any number (greater than zero) of input files while each f
 
 Important!
 - Every file has to contain traces of the same type.
+- Make sure that you do not enter the same trace twice for the same extraction.
 - This tool is only able to detect retry-patterns if the trace tracks errors in the first place.
