@@ -8,11 +8,16 @@ Requirements:
     - Generic Model (pickle) (.dat)
     - MiSim-architecture (.json)
 
+    Note that a MiSim architecture description does not contain all information that are needed for some additional features Resource-Demand-Estimation.
+    Taking a MiSim architecture as input is mainly thought for converting it into a RESIRIO architecture description.
+
 1. Input of **traces** (only if no previous extraction was entered in the step before) - for details on how the traces should look like see the [Input-Format-Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description).
 
     The traces can simply be entered by manually typing the path to the respective files one by one.
     After all files were entered finish the trace input with `Enter`.
     Instead, if the trace type is either Jaeger or Zipkin, the respective HTTP-API can be used to fetch the traces.
+    The Zipkin HTTP-API requires a limit on how many traces you wish to retrieve from. From the Jaeger HTTP-API all traces get retrieved every time.
+    You can save all traces from the API as a backup locally.
 
 1. Input of which type the **output architecture** should be. Input must be one of the following:
     - MiSim
