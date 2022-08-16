@@ -4,7 +4,7 @@ Requirements:
 ---
 1. Run `source/model2arch.py` via a console (e.g. with `python model2arch.py`). There is no need for arguments given before execution.
 
-1. Optional input of **previously created extraction**. Type path to the respective file or skip this input with `Enter`.
+1. Optional input of **previously created extraction**. Insert the path to the respective file or skip this input with `Enter`.
     - Generic Model (pickle) (.dat)
     - MiSim-architecture (.json)
 
@@ -14,37 +14,43 @@ Requirements:
 
 1. Input of **traces** (only if no previous extraction was entered in the step before) - for details on how the traces should look like see the [Input-Format-Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description).
 
-    The traces can simply be entered by manually typing the path to the respective files one by one.
-    After all files were entered finish the trace input with `Enter`.
-    Instead, if the trace type is either Jaeger or Zipkin, the respective HTTP-API can be used to fetch the traces.
-    The Zipkin HTTP-API requires a limit on how many traces you wish to retrieve from. From the Jaeger HTTP-API all traces get retrieved every time.
+    The traces can simply be entered by entering the path to the respective files one by one.
+    After all files are entered, finish the trace input with `Enter`.
+    
+    Instead, if the trace type is either Jaeger or Zipkin, the respective HTTP-API can be used to fetch the traces directly.
+    The Zipkin HTTP-API requires a limit on how many traces you wish to retrieve. From the Jaeger HTTP-API all traces get retrieved every time.
     You can save all traces from the API as a backup locally.
+    A backup from the Zipkin API can be imported again like normal zipkin traces.
+    A backup from the Jaeger API has to be imported by selecting the backup option `b` when asked for retrieving Jaeger traces from the API.
 
-1. Input of which type the **output architecture** should be. Input must be one of the following:
+1. Input of which type the **output architecture** should be. The following architecture description formats are supported:
     - MiSim
     - RESIRIO
 
 1. Input whether **storing** the **Generic Model** in a format (pickle) which can be read by this tool during a future execution. (yes or no)
 
-    This can be useful, because it allows reusing the trace input of the execution in which the generic model got stored.
-    For example you entered your traces, generated a MiSim-Model out of that and stored the generic model, too.
-    Now you can run the tool again and enter the .dat file at the beginning and e.g. create a RESIRIO Model out of it.
-    Or you can run Resource-Demand-Estimation with different Parameters (e.g. other CPU-utulizations).
+    This can be useful, because it allows reusing the trace input of the current execution without entering all traces again and going through the
+    extraction process.
+    For example you entered your traces, generated a MiSim-Model out of them and stored the generic model, too.
+    Now you can run the tool again, enter the .dat file at the beginning, and e.g. create a RESIRIO Model out of it.
+    Or you could run Resource-Demand-Estimation with different Parameters (e.g. other CPU-utilizations).
 
 1. [RESIRIO only] Additional **RESIRIO settings**.
     - RESIRIO export type (either .js or .json)
     - Output graph should be lightweight (yes or no)
     - Output architecture file should be print pretty (yes or no)
 
-1. [Previous trace input only (no model)] Input of **Pattern** as Python-RegEx to ignore spans which names matches the given pattern.
+1. [Trace input only (no model)] Input of a **Pattern** as Python-RegEx to ignore spans whose names match the given pattern.
 
     Skipping this will result in the use of a default Pattern, depending on the used trace type.
     It's ^GET$ for Jaeger and ^get$ for Zipkin.
-    We don't provide a default pattern for OPEN.xtrace.
+    OPEN.xtrace traces do not require this step.
 
-    For example, this can be useful to ignore GET-Request-Operations.
+    For example, this can be useful to ignore HTTP GET-Request-Operations or similar.
     Usually a GET-Request is a unique operation which leads to another, the real operation call.
-    If the GET-Request span in the respective trace isn't ignored, this tool will interpretate it as an dependency of the operation which made the GET-Request. The information about the actual operation which is called is lost in that case.
+    If the GET-Request span in the respective trace isn't ignored, this tool will interpret GET as a dependency of the operation which made the 
+    GET-Request. The information about the actual operation which gets called would not be explicitly represented in this case.
+    To avoid this, we recommend ignoring the respective spans by specifying the regular expression.
     
 1. [MiSim only] Optional input of **network-latency**.
 [This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
@@ -52,11 +58,11 @@ Requirements:
 1. [MiSim only] Input whether the **custom-delay** should be constant (mean) or with standard derivation.
 [This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
 
-1. Input whether the **model** should be **analysed** and or **validated**. (Validation of architecture only possible when output architecture is for RESIRIO)
+1. Input whether the **model** should be **analyzed** and or **validated**. (Validation of the architecture is only possible when output architecture is for RESIRIO)
 ---
 Now the basic input for the extractor tool is finished.
 In the following we describe the input for further functionalities.
-It's needed, because this input isn't retrievable from the previously entered model or traces.
+It is needed, because this input is not retrievable from the previously entered model or traces.
 
 1. Input of the capacity of the instances of each service of the microservice-application.
 Type one of the following:
@@ -73,8 +79,8 @@ Type one of the following:
         ```
 
 1. Resource-Demand-Estimation
-    - \<Positive integer\> to set as default demand for all operations. (e.g. "100")
-    - "manual" to manually enter a demand for each operation (analogue to manual input of capacities)
+    - \<Positive integer\> to set a default demand for all operations. (e.g. "100")
+    - "manual" to manually enter a demand for each operation (analogue to the manual input of capacities)
     - \<Path to csv file containing all demands of each operations\>
 
         E.g. Service A with operations a1, a2, B with b1 and c with c1, c2
@@ -90,9 +96,9 @@ Type one of the following:
         Using LibReDE requires the input of the following:
 
     1. CPU-Utilizations over time
-        - \<Number in [0, 1]\> to set as fix cpu-utilization for all hosts. (e.g. "0.4")
-        - "manual" to set a fix cpu-utilization for each host independantly (analogue to manual input of capacities)
-        - "csv" to set the cpu-utilization progress for each host independantly. Using this method, our extractor asks for a path to a .csv-file for each host. The first column has to contain UNIX-timestamps (seconds) and the second column has to contain the utilization in percent at the respective time. 
+        - \<Number in [0, 1]\> to set as fix CPU-utilization for all hosts. (e.g. "0.4" for 40% CPU-utilization)
+        - "manual" to set a fix CPU-utilization for each host independently (analogue to the manual input of capacities)
+        - "csv" to set the CPU-utilization for each host independently. Using this method, the extractor asks for a path to a .csv-file for each host. The first column has to contain UNIX-timestamps (seconds) and the second column has to contain the utilization in percent at the respective time. 
 
         E.g. a csv-file of a single host:
         ```
