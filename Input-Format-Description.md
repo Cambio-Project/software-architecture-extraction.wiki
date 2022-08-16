@@ -1,10 +1,3 @@
-The tool basically only uses traces as input.
-However, for some functionalities additional information about the microservice-system are needed.
-Usually, this type of information isn't retrievable from traces.
-Nevertheless, there is no need for static information like source-code.
-
-(As an alternative to traces, there is the possibility to enter a previously created extraction)
-
 This tool directly supports three tracing formats:
 - [Jaeger](https://www.jaegertracing.io/)
 - [Zipkin](https://zipkin.io/)
