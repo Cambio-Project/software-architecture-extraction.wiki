@@ -1,7 +1,7 @@
 This section is about what this tool can do from the given traces.
 Furthermore, it is shortly mentioned how it is implemented.
 
-For details on how to use the tool, see at the [Step by Step instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction).
+For details on how to use the tool, see at the [Step by Step Instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-Instruction).
 
 # Basic functionality
 This section is about how the basic structure of the architectural model is extracted out of the traces.
@@ -27,17 +27,17 @@ Each span contains an operation call.
 After that, the tool will search for the parent of the operation and will add a dependency to the found parent (if the dependency wasn't found before).
 
 Sometimes spans representing a HTTP GET-request or similar, sit in between the actual child and parent span. This tool allows to set a regular expression that specifies the name of the spans that should be ignored. With that HTTP requests will not appear in the architectural model.
-For more details, have a look at the [Step by Step instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction).
+For more details, have a look at the [Step by Step Instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-Instruction).
 
 # Resilience Pattern Detection
 Resilience patterns are further characteristics of a microservice-application. A service can implement different resilience patterns. 
 They are part of the MiSim architectural model.
-For further details on how MiSim uses these patterns, have a look [here](https://github.com/Cambio-Project/resilience-simulator/wiki/ResilienceMechanisms).
+For further details on how MiSim uses these patterns, have a look at the [Resilience Mechanisms of MiSim](https://github.com/Cambio-Project/resilience-simulator/wiki/ResilienceMechanisms).
 
 ### Circuit Breaker
 Circuit Breakers can be extracted via custom tags.
 If a custom tag `pattern.circuitBreaker` has `true` as value, a circuit breaker with a default implementation is added to the architectural model.
-Have a look at the [Input-Format-Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description) for more details on custom tags.
+Have a look at the [Trace Format Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Trace-Format-Description) for more details on custom tags.
 
 ### Load Balancer
 This tools provides the feature of automatically recognizing a round-robin load balancer strategy by analyzing the order in which the different instances of a service are active by using a heuristic.
@@ -46,7 +46,7 @@ Load balancing in the real world mostly isn't perfect. The actual pattern can lo
 The other load balancer strategies can only be extracted via a custom tag.
 If a custom tag `loadbalancer.strategy` with a valid value exists (in the trace), the value of it is used.
 If a tag is specified, no round-robin detection will be performed for the corresponding service.
-Have a look at the [Input-Format-Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description) for more details on custom tags.
+Have a look at the [Trace Format Descritpion](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Trace-Format-Description) for more details on custom tags.
 
 ### Retries
 If a retry of an operation happened during the time period that is covered by the trace data, this tool can automatically detect it.
@@ -65,7 +65,7 @@ In order to do this, the tool not only needs the response-times (which are retri
 Additionally, it needs knowledge about characteristics of the system where the microservice ran.
 
 The tool needs the CPU-utilizations of each host in the time interval the microservice ran (or at least in the interval the host was active (i.e. operations ran on it)).
-In case the information about the CPU-utilizations aren't accessible, there is a way of manually setting a representative value (see the [Step by Step instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction) for details).
+In case the information about the CPU-utilizations aren't accessible, there is a way of manually setting a representative value (see the [Step by Step Instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-Instruction) for details).
 
 With this information, the tool uses the library [LibREDE](https://se.informatik.uni-wuerzburg.de/software-engineering-group/tools/librede/) to calculate the estimations.
-However, you need to install LibReDE yourself and provide a path to their cloned and built [repository](https://bitbucket.org/librede/librede/src/master/) while the extractor runs. (Have a look [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) for details on the installation)
+However, you need to install LibReDE yourself and provide a path to their cloned and built [repository](https://bitbucket.org/librede/librede/src/master/) while the extractor runs. (Have a look at the [LibReDE Installation Guide](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) for details on the installation)
