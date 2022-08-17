@@ -12,7 +12,7 @@ Requirements:
     Estimation.
     Taking a MiSim architecture as input is mainly thought for converting it into a RESIRIO architecture description.
 
-1. Input of **traces** (only if no previous extraction was entered in the step before) - for details on how the traces should look like see the [Input-Format-Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description).
+1. Input of **traces** (only if no previous extraction was entered in the step before) - for details on how the traces should look like see the [Trace Format Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Trace-Format-Description).
 
     The traces can simply be entered by entering the path to the respective files one by one.
     After all files are entered, finish the trace input with `Enter`.
@@ -53,10 +53,10 @@ Requirements:
     To avoid this, we recommend ignoring the respective spans by specifying the regular expression.
     
 1. [MiSim only] Optional input of **network-latency**.
-[This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
+For the correct syntax, consider looking at [MiSim's architecture description](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription).
 
 1. [MiSim only] Input whether the **custom-delay** should be constant (mean) or with standard derivation.
-[This](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription) explains it.
+For the semantic, consider looking at [MiSim's architecture description](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription).
 
 1. Input whether the **model** should be **analyzed** and or **validated**. (Validation of the architecture is only possible when output architecture is for RESIRIO)
 ---
@@ -108,7 +108,7 @@ Type one of the following:
         16443323690, 0.646
         16443332712, 0.2323
         ```
-    1. \<Path to a LibReDE installation\> (E.g. "C:\Users\Max\Downloads\librede") - How to install LibReDE described [here](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide).
+    1. \<Path to a LibReDE installation\> (E.g. "C:\Users\Max\Downloads\librede") - How to install LibReDE described at the [LibReDE Installation Guide](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide).
 Now LibReDE will calculate the estimations.
 This may take some time.
     1. After an overview of the results, you can decide which approaches' result you want to use. In case you want to use the results of several approaches, the results are aggregated by average.
