@@ -6,7 +6,7 @@ The output-architecture can either be a [MiSim](https://github.com/Cambio-Projec
 Both, MiSim and RESIRIO use the output of this extractor to analyze further characteristics of the system from which the traces came from.
 
 The wiki is divided in three categories:
-- [Trace Format Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Input-Format-Description)
+- [Trace Format Description](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Trace-Format-Description)
 - [Step by Step Instruction](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Step-by-Step-instruction)
 - [Overview of Functionalities](https://github.com/Cambio-Project/software-architecture-extraction/wiki/Overview-of-functionalities)
 
