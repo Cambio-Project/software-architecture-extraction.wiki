@@ -58,7 +58,9 @@ For the correct syntax, consider looking at [MiSim's architecture description](h
 1. [MiSim only] Input whether the **custom-delay** should be constant (mean) or with standard derivation.
 For the semantic, consider looking at [MiSim's architecture description](https://github.com/Cambio-Project/resilience-simulator/wiki/ArchitectureDescription).
 
-1. Input whether the **model** should be **analyzed** and or **validated**. (Validation of the architecture is only possible when output architecture is for RESIRIO)
+1. Input whether the **model** should be **analyzed** and or **validated**. 
+    - The validation of the architecture is only possible when the output architecture is for RESIRIO
+    - The output of the analysis will only be shown as part of the RESIRIO architecture
 ---
 Now the basic input for the extractor tool is finished.
 In the following we describe the input for further functionalities.
