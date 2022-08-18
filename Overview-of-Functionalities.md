@@ -71,22 +71,36 @@ With this information, the tool uses the library [LibREDE](https://se.informatik
 However, you need to install LibReDE yourself and provide a path to their cloned and built [repository](https://bitbucket.org/librede/librede/src/master/) while the extractor runs. (Have a look at the [LibReDE Installation Guide](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) for details on the installation)
 
 # Overview of Extraction Methods
+The Table below provides an overview of the extraction methods of all the different features.
+The extraction methods are defined as follows:
+
+**_Reliable_**: Feature can always be extracted, only attributes represented in the trace data will be
+extracted (e.g.: the tool will not find operations that do not occur in the trace data)
+
+**_Estimation_**: The values will be estimated based on data extracted from the traces
+
+**_Heuristic_**: The feature will be detected using a heuristic algorithm
+
+**_Instrumentation_**: The extraction process relies on a special instrumentation of the system (e.g. the specification of custom tags)
+
+**_User Input_**: The value can only be set by the user through the command line interface
+
 | **Feature**                          | **Extraction Method**            |
 |--------------------------------------|----------------------------------|
-|                                      |                                  |
 | Services                             | Reliable                         |
-| Instances                            | Reliable (limitations apply)     |
+| Instances                            | Reliable                         |
 | Capacities                           | User Input                       |
 | Load Balancer Strategy (Round-Robin) | Heuristic                        |
 | Load Balancer Strategy (other)       | Instrumentation (custom tags)    |
-|                                      |                                  |
 | Operations                           | Reliable                         |
 | Demand                               | Estimation (optional user input) |
-| Cicuit breaker                       | Instrumentation (custom tags)    |
-| Cicuit breaker configuration         | Default values                   |
+| Circuit breaker                      | Instrumentation (custom tags)    |
+| Circuit breaker configuration        | Default values                   |
 | Retry                                | Heuristic                        |
 | Retry configuration                  | Estimation                       |
-|                                      |                                  |
 | Dependencies                         | Reliable                         |
 | Probability                          | Reliable                         |
 | Latencies                            | Reliable*                        |
+
+*Latencies are only extracted, if the calling span is a GET-request or similar (a span specified by a regular expression through
+the user)
