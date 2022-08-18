@@ -84,6 +84,11 @@ The supported tags are:
     The load balancing strategy of a service will be set to one of these five strategies according to the tag value.
     A tag always takes precedence over the round-robin strategy detection heuristic.
 
+    Since the load balancer of a microservice typically lives outside of the microservice application, it is difficult to know from the application point 
+    of view which kind of strategy the load balancer currently uses. Nevertheless, this is necessary in order to generate the custom tag of the trace.
+    During our testing of this approach we solved this problem by adding the load balancer strategy as an environment variable of the container the service is running in.
+    This variable can then be seen by the microservice application which allows the generation of the corresponding tag value.
+
 - `pattern.circuitBreaker` to set a circuit breaker of a service. (Can be `true` or `false`)
     
     If `pattern.circuitBreaker` is set to `true`, this tool will add a circuit breaker with default values, namely:
