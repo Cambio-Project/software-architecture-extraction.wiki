@@ -72,7 +72,8 @@ Type one of the following:
     - "manual" to manually enter a capacity for each service (the command line interface will ask for a positive integer for each service one by one)
     - \<Path to csv-file\> which contains the capacities of each service.
 
-        E.g. a csv-file with capacities for the services A, B, C, D.
+        E.g. a csv-file with capacities for the services A, B, C, D. 
+        **Make sure that all service names match the service names from the input traces**
         ```
         A, 1000
         B, 760
@@ -85,7 +86,8 @@ Type one of the following:
     - "manual" to manually enter a demand for each operation (analogue to the manual input of capacities)
     - \<Path to csv file containing all demands of each operations\>
 
-        E.g. Service A with operations a1, a2, B with b1 and c with c1, c2
+        E.g. Service A with operations a1, a2, B with b1 and c with c1, c2.
+        **Make sure that all service and operation names match the names from the input traces**
         ```
         A, a1, 112
         A, a2, 78
