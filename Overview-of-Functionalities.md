@@ -69,3 +69,24 @@ In case the information about the CPU-utilizations aren't accessible, there is a
 
 With this information, the tool uses the library [LibREDE](https://se.informatik.uni-wuerzburg.de/software-engineering-group/tools/librede/) to calculate the estimations.
 However, you need to install LibReDE yourself and provide a path to their cloned and built [repository](https://bitbucket.org/librede/librede/src/master/) while the extractor runs. (Have a look at the [LibReDE Installation Guide](https://github.com/Cambio-Project/software-architecture-extraction/wiki/LibReDE-installation-guide) for details on the installation)
+
+# Overview of Extraction Methods
+| **Feature**                          | **Extraction Method**            |
+|--------------------------------------|----------------------------------|
+|                                      |                                  |
+| Services                             | Reliable                         |
+| Instances                            | Reliable (limitations apply)     |
+| Capacities                           | User Input                       |
+| Load Balancer Strategy (Round-Robin) | Heuristic                        |
+| Load Balancer Strategy (other)       | Instrumentation (custom tags)    |
+|                                      |                                  |
+| Operations                           | Reliable                         |
+| Demand                               | Estimation (optional user input) |
+| Cicuit breaker                       | Instrumentation (custom tags)    |
+| Cicuit breaker configuration         | Default values                   |
+| Retry                                | Heuristic                        |
+| Retry configuration                  | Estimation                       |
+|                                      |                                  |
+| Dependencies                         | Reliable                         |
+| Probability                          | Reliable                         |
+| Latencies                            | Reliable*                        |
